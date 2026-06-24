@@ -20,6 +20,7 @@ const (
 type User struct {
 	ID    UserID `json:"id"`
 	Email string `json:"email"`
+	Name  string `json:"name"`
 }
 
 type Account struct {
@@ -27,6 +28,8 @@ type Account struct {
 	UserID  UserID    `json:"user_id"`
 	Balance int64     `json:"balance"`
 }
+
+// TODO: será transferido para outro arquivo.
 
 type Transaction struct {
 	ID        int64      `json:"id"`

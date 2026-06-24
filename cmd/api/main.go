@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
+	users "github.com/vhgomes/wallet-go/internal/users"
 	"github.com/vhgomes/wallet-go/pkg/config"
 )
 
@@ -29,6 +30,10 @@ func main() {
 		panic("config not loaded")
 	}
 
+	userRepo := users.NewUserRepository(cfg.Database.DB)
+	userService := users.NewUserService(*userRepo)
+	userHandler := users.NewUserHandler(userService)
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -40,10 +45,16 @@ func main() {
 		fmt.Fprintln(w, `{"status":"ok"}`)
 	})
 
-	mux.HandleFunc("/config", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprintln(w, cfg)
+	mux.HandleFunc("GET /users", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("id") != "" {
+			userHandler.GetUser(w, r)
+		} else {
+			userHandler.GetAllUsers(w, r)
+		}
 	})
+	mux.HandleFunc("POST /users", userHandler.CreateUser)
+	mux.HandleFunc("PUT /users", userHandler.UpdateUser)
+	mux.HandleFunc("DELETE /users", userHandler.DeleteUser)
 
 	srv := &http.Server{
 		Addr:    ":" + port,
