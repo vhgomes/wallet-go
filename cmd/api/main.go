@@ -27,7 +27,7 @@ func main() {
 
 	cfg := config.NewConfig()
 	if cfg == nil {
-		panic("config not loaded")
+		panic("Config not loaded")
 	}
 
 	userRepo := users.NewUserRepository(cfg.Database.DB)
@@ -62,9 +62,9 @@ func main() {
 	}
 
 	go func() {
-		log.Printf("starting server on :%s", port)
+		log.Printf("Starting server on :%s", port)
 		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			log.Fatalf("server error: %v", err)
+			log.Fatalf("Server error: %v", err)
 		}
 	}()
 
@@ -76,10 +76,10 @@ func main() {
 
 	defer cancel()
 
-	log.Println("shutting down server...")
+	log.Println("Shutting down server...")
 	if err := srv.Shutdown(ctx); err != nil {
-		log.Fatalf("shutdown error: %v", err)
+		log.Fatalf("Shutdown error: %v", err)
 
 	}
-	log.Println("server stopped")
+	log.Println("Server stopped")
 }
