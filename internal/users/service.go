@@ -1,4 +1,4 @@
-package internal
+package users
 
 type UserService struct {
 	repo UserRepository
